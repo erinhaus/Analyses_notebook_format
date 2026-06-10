@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Erin Haus">
+<meta name="dcterms.date" content="2023-04-01">
+
+<title>CD4+ T cell transcriptomic changes in peanut allergy</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="ANGSD_NGS_Portfolio_files/libs/clipboard/clipboard.min.js"></script>
+<script src="ANGSD_NGS_Portfolio_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="ANGSD_NGS_Portfolio_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="ANGSD_NGS_Portfolio_files/libs/quarto-html/popper.min.js"></script>
+<script src="ANGSD_NGS_Portfolio_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="ANGSD_NGS_Portfolio_files/libs/quarto-html/anchor.min.js"></script>
+<link href="ANGSD_NGS_Portfolio_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="ANGSD_NGS_Portfolio_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="ANGSD_NGS_Portfolio_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="ANGSD_NGS_Portfolio_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="ANGSD_NGS_Portfolio_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="ANGSD_NGS_Portfolio_files/libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="ANGSD_NGS_Portfolio_files/libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">CD4+ T cell transcriptomic changes in peanut allergy</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Erin Haus </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">April 1, 2023</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>Peanut allergy is a condition marked by often severe, sometimes dangerous immune responses to peanut protein (Mueller <em>et al</em>., 2016). It’s estimated to effect 2% of the population of Western nations, and it’s prevalence is likely on the rise (Lieberman <em>et al.</em> 2020). Peanuts’ ubiquitous presence in foods leave allergic individuals on high alert, presenting a measurable emotional and psychosocial burden on their quality of life (Nowak-Wegrzyn <em>et al</em>. 2021). Compounded by this experience, few efficacious and convenient treatment options are available. While epinephrine-based emergency treatments are available and widely adopted by those who have experienced anaphlaxis, a life-threatening response to peanut allergen, these treatments are far from ideal. There remains a risk of treatment inefficacy for those with severe allergy, leaving patients with few options after ineffective administration. Epinephrine treatments aren’t as readily available for those who have experienced lower allergy severity, which can present a high risk as allergy severity can increase over time, unbenknownst to the patient. Due to this treatment’s inability to prevent a reaction, combined with their significant side effects upon administration, they do not mitigate quality of life concerns for patients (Dalal and Grujic, 2022).</p>
+<p>The only FDA-approved treatment specific to peanut allergy is Palforzia, an immunotherapy that gradually desensitizes patients to peanut allergen (Patrawala <em>et al</em>., 2021). However, this therapy is only available for children and adolescents, it is a time-intensive regimen, and still poses a considerable risk in treatment - in clinical trials, 10.4% of patients experienced anaphlaxis that required epinephrine treatment (Erlich, D., 2022) This treatment is not considered curative, and patients still need to take the same measures to prevent peanut allergen contact as prior to treatment.</p>
+<p>In order to potentially understand the heterogeneous response to peanut allergen and potentially develop more precise, gene expression-aware treatments for peanut allergy that concerns, it would be useful to understand the potential difference in the gene expression of cells that drive this phenotype. One cell type that plays a significant role in peanut allergy is CD4+ T cells, which recognize peptides of extracellular proteins taken up by vesicles (Tubo and Jenkins, 2014). Patients with peanut allergy have been shown to possess peanut-responsive CD4+ T cells that coordinate localization of immune response to tissues and follicular cells upon stimulation by peanut allergen (Chiang <em>et al</em>., 2018). The minimally understood mechanisms behind these CD4+ T cell behavioral phenotypes leave much to be explored, and so in this project I analyze RNA-seq data to elucidate potential changes in the transcriptomic landscape of CD4T cells in response to peanut allergen.</p>
+</section>
+<section id="results" class="level1">
+<h1>Results</h1>
+<section id="peanut-allergic-reaction-induces-differentially-expressed-genes-in-those-with-peanut-allergy" class="level2">
+<h2 class="anchored" data-anchor-id="peanut-allergic-reaction-induces-differentially-expressed-genes-in-those-with-peanut-allergy">Peanut-allergic reaction induces differentially expressed genes in those with peanut allergy</h2>
+<p>Twenty nine genes were found to be differentially expressed, with expression direction depicted in heatmap and volcano plot form (Figure 1, Figure 2). As an allergic response seems like an overreaction of the immune system, I expected the allergic condition to have more genes upregulated. However, upon analyzing the gene set enrichment analysis results for each ontology type (Figures 3-8), it seems that many of these downregulated genes may play roles that typically regulate the inflammatory response. For instance, one highly suppressed biological process gene set (Figures 3, 6) in those with peanut allergy is the negative regulation of the IL-1 signaling pathway, indicating that there is a lack of negative regulation over this inflammatory pathway. However, some results were surprising, such as the suppression of interleukin-8 receptor binding (Figure 4), which is a pro-inflammatory cytokine, as well as suppression of CCR1 receptor binding, a pro-inflammatory chemokine. However, some pro-cell communication gene sets were activated, such as heterotypic cell-cell adhesion, suggesting the cell may be detecting and possibly mounting a response to the allergen. Some results seemed to make little sense with the allergy phenotype, such as suppression of genes associated with cellular components typically involved in early cell development or in neuronal cell phenotypes (Figures 3, 5, 8). Therefore, while peanut allergy samples exposed to stimulation appear to be experiencing differential gene expression, it is not clear how closely connected these differences are to the immediate inflammatory phenotype of peanut allergy.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="./Users/erinhaus/Desktop/angsd_project/heatmap.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 1. Heatmap of the differentially expressed genes between those with and without peanut allergy</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="./Users/erinhaus/Desktop/angsd_project/volcanoplot.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 2. Volcano plot of differentially expressed genes in those with peanut allergy</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="./Users/erinhaus/Desktop/angsd_project/dotplot_bp.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 3. Dotplot of enriched gene sets (biological process ontology)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="./Users/erinhaus/Desktop/angsd_project/dotplot_mf.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 4. Dotplot of enriched gene sets (molecular function ontology)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="./Users/erinhaus/Desktop/angsd_project/dotplot_cc.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 5. Dotplot of enriched gene sets (cellular component ontology)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="./Users/erinhaus/Desktop/angsd_project/map_bp.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 6. Enrichment map of gene sets (biological process ontology)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="./Users/erinhaus/Desktop/angsd_project/map_mf.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 7. Enrichment map of enriched gene sets (molecular function ontology)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="./Users/erinhaus/Desktop/angsd_project/map_cc.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 8. Enrichment map of enriched gene sets (cellular component ontology)</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="methods" class="level1">
+<h1>Methods</h1>
+<section id="data-download" class="level2">
+<h2 class="anchored" data-anchor-id="data-download">Data download</h2>
+<section id="sample-download" class="level3">
+<h3 class="anchored" data-anchor-id="sample-download">Sample download</h3>
+<p>First, I created a file <code>sras.txt</code> that contained all of the SRA identifiers for the samples of interest:</p>
+<pre><code>SRR16976861
+SRR16976863
+SRR16976864
+SRR16976865
+SRR16976867
+SRR16976869
+SRR16976879
+SRR16976880
+SRR16976882
+SRR16976883
+SRR16976884
+SRR16976885</code></pre>
+<p>Then, I placed this file in the same directory as the <code>download.sh</code> file below to download the data and generate the corresponding <code>.fastq</code> files using <code>sratools</code>, followed by a <code>gzip</code> compression:</p>
+<pre><code>#!/usr/bin/bash -l
+
+mamba activate angsd
+
+cat sras.txt | while read line 
+do
+   prefetch $line
+   fastq-dump --split-3 $line
+done
+
+gzip *.fastq</code></pre>
+<p>Here, I use <code>prefetch</code> to get the <code>.sra</code> file, and then <code>fastq-dump</code> to generate the corresponding <code>.fastq</code> files. As I am working with paired data, I chose to use <code>--split-3</code> to capture the paired data in separate files (file_1.fastq and file_2.fastq) instead of <code>--split-files</code> to do a quick preliminary check that the data didn’t have many low quality reads or reads fewer than 20bp in length.</p>
+</section>
+<section id="genome-download" class="level3">
+<h3 class="anchored" data-anchor-id="genome-download">Genome download</h3>
+<p>I downloaded the <a href="https://genome.ucsc.edu/cgi-bin/hgGateway">UCSC hg38 genome</a> via the following command:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode s code-with-copy"><code class="sourceCode gnuassembler"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mkdir <span class="op">/</span>athena<span class="op">/</span>angsd<span class="op">/</span>scratch<span class="op">/</span>emh4009<span class="op">/</span>genome_index</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>cd <span class="op">/</span>athena<span class="op">/</span>angsd<span class="op">/</span>scratch<span class="op">/</span>emh4009<span class="op">/</span>genome_index</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>wget <span class="fu">https:</span><span class="op">//</span>hgdownload.soe.ucsc.edu<span class="op">/</span>goldenPath<span class="op">/</span>hg38<span class="op">/</span>bigZips<span class="op">/</span>hg38.fa.gz </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="genome-annotation-download" class="level3">
+<h3 class="anchored" data-anchor-id="genome-annotation-download">Genome annotation download</h3>
+<p>I downloaded the <a href="https://www.gencodegenes.org/human/release_38.html">GENCODE hg38 annotation</a> <code>.gtf</code> file via the following command:</p>
+<pre><code>cd /athena/angsd/scratch/emh4009/genome_index
+wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_38/gencode.v38.annotation.gtf.gz </code></pre>
+<p>I chose to use a <code>.gtf</code> file because it seemed the most readily compatible with all downstream analysis softwares I planned to use.</p>
+</section>
+<section id="genome-generation" class="level3">
+<h3 class="anchored" data-anchor-id="genome-generation">Genome generation</h3>
+<p>I generated the hg38 genome via the following <code>STAR</code>’s <code>genomeGenerate</code> mode:</p>
+<pre><code>STAR --runMode genomeGenerate \ 
+
+      --runThreadN 3 \ 
+
+      --genomeDir hg38_STARindex \ 
+
+      --genomeFastaFiles hg38.fa \ 
+
+      --sjdbGTFfile gencode.v38.annotation.gtf \ 
+
+      --sjdbOverhang 99 </code></pre>
+<p>Here, I chose a <code>--sjdbOverhang</code> value of 99 because my reads were 100bp in length (recommended <code>--sjdbOverhang 99</code> value is read length -1).</p>
+</section>
+</section>
+<section id="alignment" class="level2">
+<h2 class="anchored" data-anchor-id="alignment">Alignment</h2>
+<p>I aligned the reads to the genome using <code>STAR</code>’s <code>alignReads</code> mode in <code>pair_alignment.sh</code>:</p>
+<pre><code>#!/bin/bash -l
+
+mamba activate angsd
+
+fq_path=/athena/angsd/scratch/emh4009/project_data/pairs_fastqs
+
+cat sras.txt | while read line;
+do
+  echo $line
+  f1=$fq_path/${line}_1.fastq.gz
+  f2=$fq_path/${line}_2.fastq.gz
+
+  STAR --runMode alignReads --runThreadN 8 \
+    --genomeDir /athena/angsd/scratch/emh4009/genome_index/hg38_STARindex \
+    --readFilesIn $f1 $f2 --outSAMtype BAM SortedByCoordinate \
+    --readFilesCommand zcat \
+    --outFileNamePrefix /athena/angsd/scratch/emh4009/project_data/female_aligned/aligned_${line}. ;
+done</code></pre>
+<p>Here, I use <code>--readFilesIn $f1 $f2</code> to align the paired reads in a pairwise fashion, producing one <code>.bam</code> file per read file pair. I chose to align without first trimming adapters as <code>STAR</code> will softclip the adapter sequences for me.</p>
+</section>
+<section id="quality-control" class="level2">
+<h2 class="anchored" data-anchor-id="quality-control">Quality Control</h2>
+<section id="preparation-for-read-sequence-qc-trimgalore" class="level3">
+<h3 class="anchored" data-anchor-id="preparation-for-read-sequence-qc-trimgalore">Preparation for read sequence QC: Trimgalore</h3>
+<p>To get an accurate reflection of read content in FastQC results, I first trimmed the adapters off the reads using Trimgalore via <code>trimgalore.sh</code>:</p>
+<pre><code>#!/bin/bash -l
+
+mamba activate trim-galore
+
+fq_path=/athena/angsd/scratch/emh4009/project_data/pairs_fastqs
+
+cat /athena/angsd/scratch/emh4009/project_data/sras.txt | while read line;
+do
+  echo $line
+  f1=$fq_path/${line}_1.fastq.gz
+  f2=$fq_path/${line}_2.fastq.gz
+  trim_galore --paired --illumina $f1 $f2;
+done</code></pre>
+<p>Here, I again use the <code>sras.txt</code> shown above. The reads were sequenced on a Illumina NovaSeq 6000, so I chose to use the <code>--illumina</code> flag. As the data is paired-end, I used the <code>--paired</code> flag and read in both files.</p>
+</section>
+<section id="read-sequence-quality-fastqc" class="level3">
+<h3 class="anchored" data-anchor-id="read-sequence-quality-fastqc">Read sequence quality: FastQC</h3>
+<p>Once the adapters were trimmed, I performed QC on the reads via <code>fastqc_trimmed_paired.sh</code>:</p>
+<pre><code>#! /bin/bash -l
+
+mamba activate angsd
+
+for file in /*.fq.gz; do
+  fastqc -o /athena/angsd/scratch/emh4009/project_data/pair_trim_fqc_res -t 6 $(basename "$file") --extract
+done</code></pre>
+<p>I chose to run FastQC with 6 threads (<code>-t 6</code>) to speed up the process, and used the <code>--extract</code> flag to make it easier to perform multiQC on later.</p>
+</section>
+<section id="alignment-qc-qorts" class="level3">
+<h3 class="anchored" data-anchor-id="alignment-qc-qorts">Alignment QC: QoRTs</h3>
+<p>I performed QC on the <code>.bam</code> files using QoRTs in <code>qorts_analysis.sh</code>:</p>
+<pre><code>#!/bin/bash -l
+
+mamba activate qorts
+
+for file in /athena/angsd/scratch/emh4009/project_data/pairs_aligned/*.bam
+do
+  sra_name=$(basename "$file" .Aligned.sortedByCoord.out.bam)
+  mkdir /athena/angsd/scratch/emh4009/project_data/male_qorts/${sra_name}_up3_results
+  qorts -Xmx4000M QC \
+    --generatePlots \
+    --stranded \
+    $file \
+    /athena/angsd/scratch/emh4009/project_data/star_alignments/featurecounts/copy_gencode_v38_annotation.gtf.gz \
+    /athena/angsd/scratch/emh4009/project_data/male_qorts/${sra_name}_up3_results/
+done</code></pre>
+<p>Here, I used the <code>-Xmx4000M</code> flag to maximize the RAM use by the function, I visualized the results using the <code>--generatePlots</code> flag, and I made the QC strandedness-aware with <code>--stranded</code>. I chose to use QoRTs over RSeQC as I was hesitant about the poor command and result standardization that RSeQC has, I was interested in the gene diversity plot that QoRTs produces, and also because it was readily compatible with the genome files I had available.</p>
+</section>
+<section id="combining-it-all-multiqc" class="level3">
+<h3 class="anchored" data-anchor-id="combining-it-all-multiqc">Combining it all: multiQC</h3>
+<p>I combined the Trimgalore, FastQC, and QoRTs results using multiQC via <code>multiqc_male.sh</code>:</p>
+<pre><code>#!/usr/bin/bash -l
+
+mamba activate multiqc
+
+multiqc pairs_fastqs pair_trim_fqc_res male_qorts/pair_aligned_SRR16976861_up3_results male_qorts/pair_aligned_SRR16976863_up3_results male_qorts/pair_aligned_SRR16976864_up3_results male_qorts/pair_aligned_SRR16976865_up3_results male_qorts/pair_aligned_SRR16976867_up3_results male_qorts/pair_aligned_SRR16976869_up3_results male_qorts/pair_aligned_SRR16976879_up3_results male_qorts/pair_aligned_SRR16976880_up3_results male_qorts/pair_aligned_SRR16976882_up3_results male_qorts/pair_aligned_SRR16976883_up3_results male_qorts/pair_aligned_SRR16976884_up3_results male_qorts/pair_aligned_SRR16976885_up3_results
+</code></pre>
+</section>
+</section>
+<section id="counting-gene-expression-featurecounts" class="level2">
+<h2 class="anchored" data-anchor-id="counting-gene-expression-featurecounts">Counting gene expression: featureCounts</h2>
+<p>I counted read overlap with genes via featureCounts with <code>ftcts.sh</code>:</p>
+<pre><code>#!/bin/bash -l
+
+mamba activate angsd
+
+featureCounts -p -s 2 -a /athena/angsd/scratch/emh4009/project_data/star_alignments/featurecounts/gencode_v38_annotation.gtf -o fem_ftcts_results.txt *.bam</code></pre>
+<p>I use the <code>-p</code> flag to indicate paired reads and <code>-s 2</code> to indicate the reads are reversely standed. I chose to leave <code>--minOverlap</code> equal to 1 as default for my first run (and did not rerun) as 1) the paired data made me more confident in proper mapping, 2) I wanted to observe the ratios of ambiguous and multimapped reads at this setting (which were not too high), and 3) I wanted to see the length of my list of DEGs upon p-value adjustment, which already was relatively low, and so I stuck with this setting to avoid dropping reads from these DEGs.</p>
+</section>
+<section id="handling-read-count-data" class="level2">
+<h2 class="anchored" data-anchor-id="handling-read-count-data">Handling read count data</h2>
+<section id="read-count-normalization" class="level3">
+<h3 class="anchored" data-anchor-id="read-count-normalization">Read count normalization</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get featureCounts results file</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>folder <span class="ot">&lt;-</span><span class="st">"/Users/erinhaus/Desktop/"</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>readcounts <span class="ot">&lt;-</span> <span class="fu">read.table</span>(<span class="fu">paste0</span>(folder,<span class="st">"rev_nopair_paired_ftcts_results.txt"</span>), <span class="at">header=</span><span class="cn">TRUE</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Save SRA-based identifiers</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>orig_names <span class="ot">&lt;-</span> <span class="fu">names</span>(readcounts)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Error-prone way of re-naming - works for this case but should change filenames to represent phenotypes at earlier stage in future and make more automated</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>phenotype_names <span class="ot">=</span> <span class="fu">c</span>(<span class="fu">names</span>(readcounts)[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>],<span class="st">"NA_1"</span>,<span class="st">"NA_3"</span>,<span class="st">"NA_4"</span>,<span class="st">"NA_5"</span>,<span class="st">"NA_7"</span>,<span class="st">"NA_9"</span>,<span class="st">"SA_1"</span>,<span class="st">"SA_2"</span>,<span class="st">"SA_4"</span>,<span class="st">"SA_5"</span>,<span class="st">"SA_6"</span>,<span class="st">"SA_7"</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(readcounts) <span class="ot">&lt;-</span> phenotype_names</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">row.names</span>(readcounts) <span class="ot">&lt;-</span> <span class="fu">make.names</span>(readcounts<span class="sc">$</span>Geneid, <span class="at">unique=</span><span class="cn">TRUE</span>) <span class="co"># Duplicate row names otherwise due to Ensembl hg38 formatting</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>readcounts <span class="ot">&lt;-</span> readcounts[ , <span class="sc">-</span><span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>)]</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop outlier data (sample SingleAllergy 4)</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>readcounts <span class="ot">&lt;-</span> readcounts[,<span class="sc">-</span><span class="dv">9</span>]</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>phenotypes_noout <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"NonAllergic"</span>,<span class="st">"NonAllergic"</span>,<span class="st">"NonAllergic"</span>,<span class="st">"NonAllergic"</span>,<span class="st">"NonAllergic"</span>,<span class="st">"NonAllergic"</span>,<span class="st">"SingleAllegic"</span>,<span class="st">"SingleAllegic"</span>,<span class="st">"SingleAllegic"</span>,<span class="st">"SingleAllegic"</span>,<span class="st">"SingleAllegic"</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Form dataframe with conditions, genes, readcounts</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>sample_info <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">condition =</span> phenotypes_noout, </span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="at">row.names =</span> <span class="fu">names</span>(readcounts))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>DESeq.ds <span class="ot">&lt;-</span> <span class="fu">DESeqDataSetFromMatrix</span>(<span class="at">countData =</span> <span class="fu">as.matrix</span>(readcounts),</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">colData =</span> sample_info,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">design =</span> <span class="sc">~</span> condition)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in DESeqDataSet(se, design = design, ignoreRank): some variables in
+design formula are characters, converting to factors</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>sample_names_noout <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"NA_1"</span>,<span class="st">"NA_3"</span>,<span class="st">"NA_4"</span>,<span class="st">"NA_5"</span>,<span class="st">"NA_7"</span>,<span class="st">"NA_9"</span>,<span class="st">"SA_1"</span>,<span class="st">"SA_2"</span>,<span class="st">"SA_5"</span>,<span class="st">"SA_6"</span>,<span class="st">"SA_7"</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Check raw counts across samples</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">counts</span>(DESeq.ds)) <span class="sc">%&gt;%</span> <span class="fu">barplot</span>(<span class="at">main=</span><span class="st">"Raw counts per sample"</span>,<span class="at">xlab=</span><span class="st">"Samples"</span>,<span class="at">ylab=</span><span class="st">"Raw counts"</span>,<span class="at">names.arg=</span>sample_names_noout,<span class="at">cex.names=</span><span class="fl">0.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="perform-and-visualize-size-factor-normalization" class="level3">
+<h3 class="anchored" data-anchor-id="perform-and-visualize-size-factor-normalization">Perform and visualize size-factor normalization</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get expressed genes only</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>keep_genes <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(<span class="fu">counts</span>(DESeq.ds)) <span class="sc">&gt;</span> <span class="dv">0</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>DESeq.ds <span class="ot">&lt;-</span> DESeq.ds[ keep_genes, ]</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">counts</span>(DESeq.ds) <span class="sc">%&gt;%</span> str</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> int [1:28418, 1:11] 128 13 3 25 42 0 7 0 231 1 ...
+ - attr(*, "dimnames")=List of 2
+  ..$ : chr [1:28418] "ENSG00000227232.5" "ENSG00000278267.1" "ENSG00000238009.6" "ENSG00000268903.1" ...
+  ..$ : chr [1:11] "NA_1" "NA_3" "NA_4" "NA_5" ...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">assay</span>(DESeq.ds) <span class="sc">%&gt;%</span> str</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> int [1:28418, 1:11] 128 13 3 25 42 0 7 0 231 1 ...
+ - attr(*, "dimnames")=List of 2
+  ..$ : chr [1:28418] "ENSG00000227232.5" "ENSG00000278267.1" "ENSG00000238009.6" "ENSG00000268903.1" ...
+  ..$ : chr [1:11] "NA_1" "NA_3" "NA_4" "NA_5" ...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add size factors</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>DESeq.ds <span class="ot">&lt;-</span> <span class="fu">estimateSizeFactors</span>(DESeq.ds)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Check size factors</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">sizeFactors</span>(DESeq.ds), <span class="fu">colSums</span>(<span class="fu">counts</span>(DESeq.ds)),</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="at">ylab =</span> <span class="st">"library sizes"</span>, <span class="at">xlab =</span> <span class="st">"size factors"</span>, <span class="at">cex =</span> .<span class="dv">6</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get normalized counts</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>counts.sf_normalized <span class="ot">&lt;-</span> <span class="fu">counts</span>(DESeq.ds, <span class="at">normalized=</span><span class="cn">TRUE</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize before and after normalization</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(<span class="fu">counts</span>(DESeq.ds), <span class="at">main =</span> <span class="st">"Raw read counts"</span>, <span class="at">cex =</span> .<span class="dv">6</span>)</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(counts.sf_normalized, <span class="at">main =</span> <span class="st">"Size factor-normalized counts"</span>, <span class="at">cex =</span> .<span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-5-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="log-normalize-data" class="level3">
+<h3 class="anchored" data-anchor-id="log-normalize-data">Log normalize data</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>)) </span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="do">## bp of non-normalized</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(<span class="fu">log2</span>(<span class="fu">counts</span>(DESeq.ds) <span class="sc">+</span><span class="dv">1</span>), <span class="at">notch=</span><span class="cn">TRUE</span>,</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="at">main =</span> <span class="st">"Non-normalized read counts"</span>,</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="at">ylab =</span><span class="st">"log2(read counts)"</span>, <span class="at">cex =</span> .<span class="dv">6</span>)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="do">## bp of size-factor normalized values</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(<span class="fu">log2</span>(<span class="fu">counts</span>(DESeq.ds, <span class="at">normalized=</span><span class="cn">TRUE</span>) <span class="sc">+</span><span class="dv">1</span>), <span class="at">notch=</span><span class="cn">TRUE</span>,</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="at">main =</span> <span class="st">"Size-factor-normalized read counts"</span>,</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="at">ylab =</span><span class="st">"log2(read counts)"</span>, <span class="at">cex =</span> .<span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="do">## non-normalized read counts + pseudocount</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>log.counts <span class="ot">&lt;-</span> <span class="fu">log2</span>(<span class="fu">counts</span>(DESeq.ds, <span class="at">normalized =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="fu">assay</span>(DESeq.ds, <span class="st">"log.counts"</span>) <span class="ot">&lt;-</span> <span class="fu">log2</span>(<span class="fu">counts</span>(DESeq.ds, <span class="at">normalized=</span><span class="cn">FALSE</span>) <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="do">## normalized read counts</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="fu">assay</span>(DESeq.ds, <span class="st">"log.norm.counts"</span>) <span class="ot">&lt;-</span> <span class="fu">log2</span>(<span class="fu">counts</span>(DESeq.ds, <span class="at">normalized=</span><span class="cn">TRUE</span>) <span class="sc">+</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="correlation-plots-within-experimental-groups" class="level3">
+<h3 class="anchored" data-anchor-id="correlation-plots-within-experimental-groups">Correlation plots within experimental groups</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">2</span>))</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>DESeq.ds[, <span class="fu">c</span>(<span class="st">"NA_1"</span>,<span class="st">"NA_3"</span>)] <span class="sc">%&gt;%</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">assay</span>(., <span class="st">"log.norm.counts"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(., <span class="at">cex=</span>.<span class="dv">1</span>, <span class="at">main =</span> <span class="st">"NA_1 vs. NA_3"</span>)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>DESeq.ds[, <span class="fu">c</span>(<span class="st">"SA_1"</span>,<span class="st">"SA_2"</span>)] <span class="sc">%&gt;%</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">assay</span>(., <span class="st">"log.norm.counts"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(., <span class="at">cex=</span>.<span class="dv">1</span>, <span class="at">main =</span> <span class="st">"SA_1 vs. SA_2"</span>)</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>DESeq.ds[, <span class="fu">c</span>(<span class="st">"NA_4"</span>,<span class="st">"NA_5"</span>)] <span class="sc">%&gt;%</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">assay</span>(., <span class="st">"log.norm.counts"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(., <span class="at">cex=</span>.<span class="dv">1</span>, <span class="at">main =</span> <span class="st">"NA_4 vs. NA_5"</span>)</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>DESeq.ds[, <span class="fu">c</span>(<span class="st">"SA_1"</span>,<span class="st">"SA_5"</span>)] <span class="sc">%&gt;%</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">assay</span>(., <span class="st">"log.norm.counts"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(., <span class="at">cex=</span>.<span class="dv">1</span>, <span class="at">main =</span> <span class="st">"SA_1 vs. SA_5"</span>)</span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>DESeq.ds[, <span class="fu">c</span>(<span class="st">"NA_7"</span>,<span class="st">"NA_9"</span>)] <span class="sc">%&gt;%</span></span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">assay</span>(., <span class="st">"log.norm.counts"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(., <span class="at">cex=</span>.<span class="dv">1</span>, <span class="at">main =</span> <span class="st">"NA_7 vs. NA_9"</span>)</span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>DESeq.ds[, <span class="fu">c</span>(<span class="st">"SA_6"</span>,<span class="st">"SA_7"</span>)] <span class="sc">%&gt;%</span></span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">assay</span>(., <span class="st">"log.norm.counts"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(., <span class="at">cex=</span>.<span class="dv">1</span>, <span class="at">main =</span> <span class="st">"SA_6 vs. SA_7"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Looks good!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="check-sequencing-depth-of-log2readcounts" class="level3">
+<h3 class="anchored" data-anchor-id="check-sequencing-depth-of-log2readcounts">Check sequencing depth of log2(readcounts)</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>))</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>msd_plot <span class="ot">&lt;-</span> vsn<span class="sc">::</span><span class="fu">meanSdPlot</span>(<span class="fu">assay</span>(DESeq.ds, <span class="st">"log.norm.counts"</span>),</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="at">ranks=</span><span class="cn">FALSE</span>, <span class="co"># show the data on the original scale</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>msd_plot<span class="sc">$</span>gg <span class="sc">+</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggtitle</span>(<span class="st">"Sequencing depth normalized log2(read counts)"</span>) <span class="sc">+</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ylab</span>(<span class="st">"standard deviation"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="r-log-normalize-data" class="level2">
+<h2 class="anchored" data-anchor-id="r-log-normalize-data">R-log normalize data</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>DESeq.rlog <span class="ot">&lt;-</span> <span class="fu">rlog</span>(DESeq.ds, <span class="at">blind =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Test correlation plots upon normalization steps with few samples</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">assay</span>(DESeq.ds, <span class="st">"log.norm.counts"</span>)[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], <span class="at">cex=</span>.<span class="dv">1</span>,</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="at">main =</span> <span class="st">"size factor and log2-transformed"</span>)</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">assay</span>(DESeq.rlog)[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>],</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a><span class="at">cex=</span>.<span class="dv">1</span>, <span class="at">main =</span> <span class="st">"rlog-transformed"</span>,</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a><span class="at">xlab =</span> <span class="fu">colnames</span>(<span class="fu">assay</span>(DESeq.rlog[,<span class="dv">1</span>])),</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a><span class="at">ylab =</span> <span class="fu">colnames</span>(<span class="fu">assay</span>(DESeq.rlog[,<span class="dv">2</span>])) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot distribution of reads following r-log transformation</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>rlog.norm.counts <span class="ot">&lt;-</span> <span class="fu">assay</span>(DESeq.rlog)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>msd_plot <span class="ot">&lt;-</span> vsn<span class="sc">::</span><span class="fu">meanSdPlot</span>(<span class="fu">assay</span>(DESeq.rlog), <span class="at">ranks=</span><span class="cn">FALSE</span>, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>msd_plot<span class="sc">$</span>gg <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Following rlog transformation"</span>) <span class="sc">+</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-9-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="differential-gene-expression-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="differential-gene-expression-analysis">Differential gene expression analysis</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>DESeq.ds <span class="sc">%&lt;&gt;%</span> <span class="fu">DESeq</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>using pre-existing size factors</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>estimating dispersions</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>gene-wise dispersion estimates</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>mean-dispersion relationship</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>final dispersion estimates</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>fitting model and testing</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rowData</span>(DESeq.ds) <span class="sc">%&gt;%</span> colnames</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "baseMean"                                            
+ [2] "baseVar"                                             
+ [3] "allZero"                                             
+ [4] "dispGeneEst"                                         
+ [5] "dispGeneIter"                                        
+ [6] "dispFit"                                             
+ [7] "dispersion"                                          
+ [8] "dispIter"                                            
+ [9] "dispOutlier"                                         
+[10] "dispMAP"                                             
+[11] "Intercept"                                           
+[12] "condition_SingleAllegic_vs_NonAllergic"              
+[13] "SE_Intercept"                                        
+[14] "SE_condition_SingleAllegic_vs_NonAllergic"           
+[15] "WaldStatistic_Intercept"                             
+[16] "WaldStatistic_condition_SingleAllegic_vs_NonAllergic"
+[17] "WaldPvalue_Intercept"                                
+[18] "WaldPvalue_condition_SingleAllegic_vs_NonAllergic"   
+[19] "betaConv"                                            
+[20] "betaIter"                                            
+[21] "deviance"                                            
+[22] "maxCooks"                                            </code></pre>
+</div>
+</div>
+<section id="get-raw-p-values-and-show-distribution" class="level3">
+<h3 class="anchored" data-anchor-id="get-raw-p-values-and-show-distribution">Get raw p-values and show distribution</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot of raw p-values</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rowData</span>(DESeq.ds)<span class="sc">$</span>WaldPvalue_condition_SingleAllegic_vs_NonAllergic <span class="sc">%&gt;%</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(<span class="at">breaks=</span><span class="dv">19</span>, <span class="at">main=</span><span class="st">"Raw p-values for SA vs NA"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>DGE.results <span class="ot">&lt;-</span> <span class="fu">results</span>(DESeq.ds, <span class="at">independentFiltering =</span> <span class="cn">TRUE</span>, <span class="at">alpha =</span> <span class="fl">0.05</span>)</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="co"># After p-value adjustment we get 29 DEGs:</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(DGE.results<span class="sc">$</span>padj <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+FALSE  TRUE 
+18979    29 </code></pre>
+</div>
+</div>
+</section>
+<section id="visualization-of-adjusted-p-values" class="level3">
+<h3 class="anchored" data-anchor-id="visualization-of-adjusted-p-values">Visualization of adjusted p-values</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># All adjusted p-values</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>DGE.results<span class="sc">$</span>padj <span class="sc">%&gt;%</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(<span class="at">breaks=</span><span class="dv">19</span>, <span class="at">main=</span><span class="st">"Adjusted p-values for SA vs NA"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Zoom in on adjusted p-values &lt; 0.95 for clarity</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>p_val_under <span class="ot">=</span> <span class="fu">c</span>(DGE.results<span class="sc">$</span>padj)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>p_val_under <span class="ot">&lt;-</span> p_val_under[<span class="sc">!</span> p_val_under <span class="sc">&gt;</span> <span class="fl">0.95</span>]</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(p_val_under,<span class="at">breaks=</span><span class="dv">19</span>, <span class="at">main=</span><span class="st">"Adjusted p-values under 0.95"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-12-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>DGE.results.sorted <span class="ot">&lt;-</span> DGE.results <span class="sc">%&gt;%</span> <span class="st">`</span><span class="at">[</span><span class="st">`</span>(<span class="fu">order</span>(.<span class="sc">$</span>padj),)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="make-pca-plot-of-samples-heatmap-and-check-volcano-plot-before-shrinkage" class="level3">
+<h3 class="anchored" data-anchor-id="make-pca-plot-of-samples-heatmap-and-check-volcano-plot-before-shrinkage">Make PCA plot of samples, heatmap, and check volcano plot before shrinkage</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># subset significant (adjusted p&lt;0.05) genes</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>DGEgenes <span class="ot">&lt;-</span> <span class="fu">rownames</span>(<span class="fu">subset</span>(DGE.results.sorted, padj <span class="sc">&lt;</span> <span class="fl">0.05</span>))</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(DGE.results.sorted,<span class="at">n=</span><span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>log2 fold change (MLE): condition SingleAllegic vs NonAllergic 
+Wald test p-value: condition SingleAllegic vs NonAllergic 
+DataFrame with 10 rows and 6 columns
+                     baseMean log2FoldChange     lfcSE      stat      pvalue
+                    &lt;numeric&gt;      &lt;numeric&gt; &lt;numeric&gt; &lt;numeric&gt;   &lt;numeric&gt;
+ENSG00000163171.8   1079.5673       0.744404  0.130747   5.69347 1.24485e-08
+ENSG00000173821.19 15783.1150      -0.681113  0.133211  -5.11303 3.17030e-07
+ENSG00000176170.14   313.3482      -1.027480  0.212414  -4.83716 1.31709e-06
+ENSG00000189077.11   669.7413       0.951229  0.200969   4.73320 2.21006e-06
+ENSG00000116690.13   207.3679      -4.814626  1.077244  -4.46939 7.84424e-06
+ENSG00000162909.18  2385.8049      -0.639792  0.142663  -4.48464 7.30367e-06
+ENSG00000086065.14  5291.0302      -0.877269  0.195171  -4.49488 6.96091e-06
+ENSG00000198794.12    84.0179       2.007325  0.448774   4.47291 7.71610e-06
+ENSG00000215267.8     10.3613       3.066026  0.695546   4.40808 1.04290e-05
+ENSG00000136689.19    73.2686      -1.711515  0.398683  -4.29292 1.76336e-05
+                          padj
+                     &lt;numeric&gt;
+ENSG00000163171.8  0.000236621
+ENSG00000173821.19 0.003013053
+ENSG00000176170.14 0.008345111
+ENSG00000189077.11 0.010502194
+ENSG00000116690.13 0.018637921
+ENSG00000162909.18 0.018637921
+ENSG00000086065.14 0.018637921
+ENSG00000198794.12 0.018637921
+ENSG00000215267.8  0.022026061
+ENSG00000136689.19 0.027733871</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># extract rlog-transformed values into a matrix</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>rlog.dge <span class="ot">&lt;-</span> DESeq.rlog[DGEgenes,] <span class="sc">%&gt;%</span> assay</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="co">#head(rlog.dge)</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plotPCA</span>(DESeq.rlog, <span class="at">intgroup=</span><span class="fu">c</span>(<span class="st">"condition"</span>)) <span class="sc">+</span> <span class="fu">geom_label</span>(<span class="fu">aes</span>(<span class="at">label =</span> name))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pheatmap</span>(rlog.dge, <span class="at">scale=</span><span class="st">"row"</span>,</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="at">show_rownames=</span><span class="cn">FALSE</span>, <span class="at">main=</span><span class="st">"DGE (row-based z-score)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-13-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plotMA</span>(DGE.results, <span class="at">alpha=</span><span class="fl">0.05</span>,</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="at">main=</span><span class="st">"Test: p.adj.value &lt; 0.05"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">4</span>,<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-13-3.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>vp1 <span class="ot">&lt;-</span> <span class="fu">EnhancedVolcano</span>(DGE.results,</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="at">lab=</span><span class="cn">NA</span>,</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="at">x=</span><span class="st">'log2FoldChange'</span>, <span class="at">y=</span><span class="st">'padj'</span>,</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">6</span>, <span class="fl">7.5</span>),</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a><span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>),</span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a><span class="at">pCutoff=</span><span class="fl">0.05</span>, <span class="at">labSize =</span> <span class="fl">4.0</span>,</span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a><span class="at">title=</span><span class="st">"Allergic/NonAllergic"</span>)</span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>vp1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-13-4.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="perform-data-shrinkage-to-account-for-variance-scale" class="level3">
+<h3 class="anchored" data-anchor-id="perform-data-shrinkage-to-account-for-variance-scale">Perform data shrinkage to account for variance scale</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>DGE.results.shrnk <span class="ot">&lt;-</span> <span class="fu">lfcShrink</span>(DESeq.ds,</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">coef=</span><span class="dv">2</span>,</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">type=</span><span class="st">"apeglm"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>using 'apeglm' for LFC shrinkage. If used in published research, please cite:
+    Zhu, A., Ibrahim, J.G., Love, M.I. (2018) Heavy-tailed prior distributions for
+    sequence count data: removing the noise and preserving large differences.
+    Bioinformatics. https://doi.org/10.1093/bioinformatics/bty895</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">resultsNames</span>(DESeq.ds)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Intercept"                             
+[2] "condition_SingleAllegic_vs_NonAllergic"</code></pre>
+</div>
+</div>
+</section>
+<section id="build-scatter-plot-of-log2-fold-changes-vs.-the-average-expression" class="level3">
+<h3 class="anchored" data-anchor-id="build-scatter-plot-of-log2-fold-changes-vs.-the-average-expression">Build scatter plot of log2 fold changes vs.&nbsp;the average expression</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plotMA</span>(DGE.results, <span class="at">alpha=</span><span class="fl">0.05</span>,</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a><span class="at">main=</span><span class="st">"no shrinkage"</span>, <span class="at">ylim=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">4</span>,<span class="dv">4</span>))</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plotMA</span>(DGE.results.shrnk, <span class="at">alpha=</span><span class="fl">0.05</span>,</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="at">main=</span><span class="st">"with logFC shrinkage"</span>, <span class="at">ylim=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>,<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>vp2 <span class="ot">&lt;-</span> <span class="fu">EnhancedVolcano</span>(DGE.results.shrnk, <span class="at">lab=</span><span class="cn">NA</span>, </span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="at">x=</span><span class="st">'log2FoldChange'</span>, <span class="at">y=</span><span class="st">'padj'</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">2.5</span>, <span class="dv">3</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">4</span>), <span class="at">pCutoff =</span> <span class="fl">0.05</span>, <span class="at">labSize =</span> <span class="fl">4.0</span>,</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a><span class="at">title=</span><span class="st">"Allergic/NonAllergic (logFC shrinkage)"</span>)</span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>vp2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-15-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="gsea-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="gsea-analysis">GSEA Analysis</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co">#BiocManager::install(hu_charonly, character.only = TRUE)</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>hu_charonly <span class="ot">=</span> <span class="st">"org.Hs.eg.db"</span></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(hu_charonly, <span class="at">character.only =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Loading required package: AnnotationDbi</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'AnnotationDbi'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from 'package:dplyr':
+
+    select</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>The following object is masked from 'package:clusterProfiler':
+
+    select</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code></code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Transferring Ensembl hg38 IDs to hg19 IDs for gseGO function</span></span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>ensembl_ids <span class="ot">&lt;-</span><span class="fu">rownames</span>(DGE.results) <span class="co">#add shrnk? - think we need it</span></span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>trimmed_ids <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">strsplit</span>(ensembl_ids, <span class="at">split=</span><span class="st">"."</span>, <span class="at">fixed=</span><span class="cn">TRUE</span>), <span class="cf">function</span>(trim) trim[<span class="dv">1</span>])</span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>original_gene_list <span class="ot">&lt;-</span> DGE.results<span class="sc">$</span>log2FoldChange  <span class="co">#add rlog back</span></span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(original_gene_list) <span class="ot">&lt;-</span> trimmed_ids</span>
+<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a>gene_list<span class="ot">&lt;-</span><span class="fu">na.omit</span>(original_gene_list)</span>
+<span id="cb63-8"><a href="#cb63-8" aria-hidden="true" tabindex="-1"></a>gene_list <span class="ot">=</span> <span class="fu">sort</span>(gene_list, <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb63-9"><a href="#cb63-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb63-10"><a href="#cb63-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Perform GSE GO analysis per ontology (biological process, cellular compartment, molecular function)</span></span>
+<span id="cb63-11"><a href="#cb63-11" aria-hidden="true" tabindex="-1"></a>gse_bp <span class="ot">&lt;-</span> <span class="fu">gseGO</span>(<span class="at">geneList=</span>gene_list, </span>
+<span id="cb63-12"><a href="#cb63-12" aria-hidden="true" tabindex="-1"></a>             <span class="at">ont =</span><span class="st">"BP"</span>, </span>
+<span id="cb63-13"><a href="#cb63-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">keyType =</span> <span class="st">"ENSEMBL"</span>, </span>
+<span id="cb63-14"><a href="#cb63-14" aria-hidden="true" tabindex="-1"></a>             <span class="at">nPerm =</span> <span class="dv">10000</span>, </span>
+<span id="cb63-15"><a href="#cb63-15" aria-hidden="true" tabindex="-1"></a>             <span class="at">minGSSize =</span> <span class="dv">3</span>, </span>
+<span id="cb63-16"><a href="#cb63-16" aria-hidden="true" tabindex="-1"></a>             <span class="at">maxGSSize =</span> <span class="dv">800</span>, </span>
+<span id="cb63-17"><a href="#cb63-17" aria-hidden="true" tabindex="-1"></a>             <span class="at">pvalueCutoff =</span> <span class="fl">0.05</span>, </span>
+<span id="cb63-18"><a href="#cb63-18" aria-hidden="true" tabindex="-1"></a>             <span class="at">verbose =</span> <span class="cn">TRUE</span>, </span>
+<span id="cb63-19"><a href="#cb63-19" aria-hidden="true" tabindex="-1"></a>             <span class="at">OrgDb =</span> hu_charonly, </span>
+<span id="cb63-20"><a href="#cb63-20" aria-hidden="true" tabindex="-1"></a>             <span class="at">pAdjustMethod =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>preparing geneSet collections...</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>GSEA analysis...</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>leading edge analysis...</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>done...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>gse_cc <span class="ot">&lt;-</span> <span class="fu">gseGO</span>(<span class="at">geneList=</span>gene_list, </span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>             <span class="at">ont =</span><span class="st">"CC"</span>, </span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">keyType =</span> <span class="st">"ENSEMBL"</span>, </span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">nPerm =</span> <span class="dv">10000</span>, </span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">minGSSize =</span> <span class="dv">3</span>, </span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">maxGSSize =</span> <span class="dv">800</span>, </span>
+<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a>             <span class="at">pvalueCutoff =</span> <span class="fl">0.05</span>, </span>
+<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">verbose =</span> <span class="cn">TRUE</span>, </span>
+<span id="cb68-9"><a href="#cb68-9" aria-hidden="true" tabindex="-1"></a>             <span class="at">OrgDb =</span> hu_charonly, </span>
+<span id="cb68-10"><a href="#cb68-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">pAdjustMethod =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>preparing geneSet collections...</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>GSEA analysis...</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>leading edge analysis...</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>done...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>gse_mf <span class="ot">&lt;-</span> <span class="fu">gseGO</span>(<span class="at">geneList=</span>gene_list, </span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>             <span class="at">ont =</span><span class="st">"MF"</span>, </span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">keyType =</span> <span class="st">"ENSEMBL"</span>, </span>
+<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">nPerm =</span> <span class="dv">10000</span>, </span>
+<span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">minGSSize =</span> <span class="dv">3</span>, </span>
+<span id="cb73-6"><a href="#cb73-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">maxGSSize =</span> <span class="dv">800</span>, </span>
+<span id="cb73-7"><a href="#cb73-7" aria-hidden="true" tabindex="-1"></a>             <span class="at">pvalueCutoff =</span> <span class="fl">0.05</span>, </span>
+<span id="cb73-8"><a href="#cb73-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">verbose =</span> <span class="cn">TRUE</span>, </span>
+<span id="cb73-9"><a href="#cb73-9" aria-hidden="true" tabindex="-1"></a>             <span class="at">OrgDb =</span> hu_charonly, </span>
+<span id="cb73-10"><a href="#cb73-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">pAdjustMethod =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>preparing geneSet collections...</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>GSEA analysis...</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>leading edge analysis...</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>done...</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Make dotplots of resulting analysis</span></span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dotplot</span>(gse_bp, <span class="at">showCategory=</span><span class="dv">10</span>, <span class="at">split=</span><span class="st">".sign"</span>,<span class="at">font.size =</span> <span class="dv">4</span>) <span class="sc">+</span> <span class="fu">facet_grid</span>(.<span class="sc">~</span>.sign)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dotplot</span>(gse_mf, <span class="at">showCategory=</span><span class="dv">10</span>, <span class="at">split=</span><span class="st">".sign"</span>,<span class="at">font.size =</span> <span class="dv">6</span>) <span class="sc">+</span> <span class="fu">facet_grid</span>(.<span class="sc">~</span>.sign)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-17-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dotplot</span>(gse_cc, <span class="at">showCategory=</span><span class="dv">10</span>, <span class="at">split=</span><span class="st">".sign"</span>,<span class="at">font.size =</span> <span class="dv">7</span>) <span class="sc">+</span> <span class="fu">facet_grid</span>(.<span class="sc">~</span>.sign)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-17-3.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Perform pairwise comparisons for overlap in enrichment map</span></span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>pair_bp <span class="ot">&lt;-</span> <span class="fu">pairwise_termsim</span>(gse_bp) </span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>pair_cc <span class="ot">&lt;-</span> <span class="fu">pairwise_termsim</span>(gse_cc) </span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a>pair_mf <span class="ot">&lt;-</span> <span class="fu">pairwise_termsim</span>(gse_mf)</span>
+<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb81-6"><a href="#cb81-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Make enrichment maps of results</span></span>
+<span id="cb81-7"><a href="#cb81-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb81-8"><a href="#cb81-8" aria-hidden="true" tabindex="-1"></a><span class="fu">emapplot</span>(pair_bp,<span class="at">layout=</span><span class="st">"nicely"</span>,<span class="at">showCategory=</span><span class="dv">10</span>,<span class="at">cex_line=</span><span class="fl">0.7</span>,<span class="at">cex_label_category=</span><span class="fl">0.75</span>,<span class="at">main=</span><span class="st">"Enrichment map of biological process gene sets"</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">text=</span><span class="fu">element_text</span>(<span class="at">size=</span><span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-17-4.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="fu">emapplot</span>(pair_mf,<span class="at">layout=</span><span class="st">"nicely"</span>,<span class="at">showCategory=</span><span class="dv">10</span>,<span class="at">cex_line=</span><span class="dv">1</span>,<span class="at">cex_label_category=</span><span class="fl">0.75</span>,<span class="at">main=</span><span class="st">"Enrichment map of molecular function gene sets"</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">text=</span><span class="fu">element_text</span>(<span class="at">size=</span><span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-17-5.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="fu">emapplot</span>(pair_cc,<span class="at">layout=</span><span class="st">"nicely"</span>,<span class="at">showCategory=</span><span class="dv">10</span>,<span class="at">cex_line=</span><span class="dv">1</span>,<span class="at">cex_label_category=</span><span class="fl">0.75</span>,<span class="at">main=</span><span class="st">"Enrichment map of cellular compartment gene sets"</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">text=</span><span class="fu">element_text</span>(<span class="at">size=</span><span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="ANGSD_NGS_Portfolio_files/figure-html/unnamed-chunk-17-6.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="key-datasets" class="level2">
+<h2 class="anchored" data-anchor-id="key-datasets">Key datasets</h2>
+<p>All located in <code>/athena/angsd/scratch/emh4009/project_data</code></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="lightable-minimal caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Data</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fastq files</td>
+<td style="text-align: left;">Resulting files from successful download and fastq-dump</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Trimgalore trim reports</td>
+<td style="text-align: left;">Reports upon trimming of adapters</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FastQC analysis</td>
+<td style="text-align: left;">QC of trimmed reads</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">QoRTs analysis</td>
+<td style="text-align: left;">QC of alignments</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MultiQC files</td>
+<td style="text-align: left;">Summarization of QC analyses</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">STAR Alignments</td>
+<td style="text-align: left;">Alignment files</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">featureCounts analysis</td>
+<td style="text-align: left;">Results of associating reads with gene features</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DESeq Results</td>
+<td style="text-align: left;">Raw differential gene expression analysis results</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DESeq results (normalized + shrinkage applied)</td>
+<td style="text-align: left;">Normalized DGE results</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="future-directions" class="level2">
+<h2 class="anchored" data-anchor-id="future-directions">Future Directions</h2>
+<section id="data-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="data-analysis">Data analysis</h3>
+<p>One important next step would be to process the multiallergy data and determine the potential DGE between those with just peanut allergy and those who have several allergies. This may be a more challenging data analysis task as not all multi-allergy conditions may look alike, and so specific allergy annotations from the authors would be essential to conduct this study properly.</p>
+</section>
+<section id="pipeline-development" class="level3">
+<h3 class="anchored" data-anchor-id="pipeline-development">Pipeline development</h3>
+<p>This data analysis pipeline could be made to run in a more automated fashion and ready to handle different datasets via improvements such as more use of capturing regular expressions in sample naming, rather than renaming samples by hand. It could be also be made more robust to unexpected results and errors by further operations analysis and error handling.</p>
+</section>
+</section>
+</section>
+<section id="literature-cited" class="level1">
+<h1>Literature Cited</h1>
+<p>Chiang D, Chen X, Jones SM, Wood RA, Sicherer SH, Burks AW, Leung DYM, Agashe C, Grishin A, Dawson P, Davidson WF, Newman L, Sebra R, Merad M, Sampson HA, Losic B, Berin MC. Single-cell profiling of peanut-responsive T cells in patients with peanut allergy reveals heterogeneous effector TH2 subsets. J Allergy Clin Immunol. 2018 Jun;141(6):2107-2120. doi: 10.1016/j.jaci.2017.11.060. Epub 2018 Jan 31. PMID: 29408715; PMCID: PMC5994177.</p>
+<p>Dalal R, Grujic D. Epinephrine. [Updated 2022 May 8]. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023 Jan-. Available from: https://www.ncbi.nlm.nih.gov/books/NBK482160/</p>
+<p>Erlich D. Peanut Allergen Powder (Palforzia) for Peanut Allergy. Am Fam Physician. 2022 Jan 1;105(1):20-21. PMID: 35029941.</p>
+<p>Lieberman, JA, Gupta, R, Knibb, RC, et al.&nbsp;The global burden of illness of peanut allergy: A comprehensive literature review. Allergy. 2021; 76: 1367– 1384. https://doi.org/10.1111/all.14666</p>
+<p>Mueller GA, Maleki SJ, Pedersen LC. The molecular basis of peanut allergy. Curr Allergy Asthma Rep.&nbsp;2014 May;14(5):429. doi: 10.1007/s11882-014-0429-5. PMID: 24633613; PMCID: PMC4785306.</p>
+<p>Nowak-Wegrzyn A, Hass SL, Donelson SM, Robison D, Cameron A, Etschmaier M, Duhig A, McCann WA. The Peanut Allergy Burden Study: Impact on the quality of life of patients and caregivers. World Allergy Organ J. 2021 Feb 15;14(2):100512. doi: 10.1016/j.waojou.2021.100512. PMID: 33664934; PMCID: PMC7898168.</p>
+<p>Patrawala S, Ramsey A, Capucilli P, Tuong LA, Vadamalai K, Mustafa SS. Real-world adoption of FDA-approved peanut oral immunotherapy with palforzia. J Allergy Clin Immunol Pract. 2022 Apr;10(4):1120-1122.e1. doi: 10.1016/j.jaip.2021.12.022. Epub 2022 Jan 1. PMID: 34979334.</p>
+<p>Tubo, N. J., and M. K. Jenkins. “CD4+ T Cells: Guardians of the Phagosome.” Clinical Microbiology Reviews, vol.&nbsp;27, no. 2, 1 Apr.&nbsp;2014, pp.&nbsp;200–213, https://doi.org/10.1128/cmr.00097-13. Accessed 11 Mar.&nbsp;2020.</p>
+</section>
+<section id="appendix" class="level1">
+<h1>Appendix</h1>
+<section id="sample-information" class="level2">
+<h2 class="anchored" data-anchor-id="sample-information">Sample information</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="lightable-minimal caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">sample_ids</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">sra_ids</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">phenotypes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">NA_1</td>
+<td style="text-align: left;">SRR16976861</td>
+<td style="text-align: left;">NonAllergic</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA_3</td>
+<td style="text-align: left;">SRR16976863</td>
+<td style="text-align: left;">NonAllergic</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA_4</td>
+<td style="text-align: left;">SRR16976864</td>
+<td style="text-align: left;">NonAllergic</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA_5</td>
+<td style="text-align: left;">SRR16976865</td>
+<td style="text-align: left;">NonAllergic</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA_7</td>
+<td style="text-align: left;">SRR16976867</td>
+<td style="text-align: left;">NonAllergic</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA_9</td>
+<td style="text-align: left;">SRR16976869</td>
+<td style="text-align: left;">NonAllergic</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SA_1</td>
+<td style="text-align: left;">SRR16976879</td>
+<td style="text-align: left;">SingleAllegic</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SA_2</td>
+<td style="text-align: left;">SRR16976880</td>
+<td style="text-align: left;">SingleAllegic</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SA_4 (outlier)</td>
+<td style="text-align: left;">SRR16976882</td>
+<td style="text-align: left;">SingleAllegic</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SA_5</td>
+<td style="text-align: left;">SRR16976883</td>
+<td style="text-align: left;">SingleAllegic</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SA_6</td>
+<td style="text-align: left;">SRR16976884</td>
+<td style="text-align: left;">SingleAllegic</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SA_7</td>
+<td style="text-align: left;">SRR16976885</td>
+<td style="text-align: left;">SingleAllegic</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
